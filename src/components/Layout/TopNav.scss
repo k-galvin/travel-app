@@ -1,0 +1,211 @@
+@use "../../styles/colors";
+
+.archival-top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  background: rgba(colors.$white, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(1.35rem + env(safe-area-inset-top)) 2.5rem 1.15rem;
+  border-bottom: 1px solid rgba(colors.$primary-black, 0.06);
+
+  @media (max-width: 900px) {
+    padding: calc(1rem + env(safe-area-inset-top)) 1.15rem 0.9rem;
+  }
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+}
+
+.back-index-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  color: colors.$accent-blue;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+.mobile-brand-mark {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+
+  &.brand-switcher-btn {
+    background: none;
+    border: none;
+    padding: 0.2rem 0.35rem 0.2rem 0;
+    cursor: pointer;
+    align-items: center;
+
+    &:hover .brand-chevron {
+      color: colors.$accent-blue;
+      transform: translateY(1px);
+    }
+  }
+
+  .brand-chevron {
+    color: rgba(colors.$primary-black, 0.35);
+    transition: all 0.15s ease;
+  }
+
+  .accent-dot {
+    width: 6px;
+    height: 6px;
+    background: colors.$accent-blue;
+    border-radius: 50%;
+    transform: translateY(-1px);
+  }
+
+  .brand-name {
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: colors.$accent-blue;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .brand-sub {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    opacity: 0.4;
+    text-transform: uppercase;
+  }
+}
+
+.desktop-nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+
+  @media (max-width: 720px) {
+    display: none;
+  }
+}
+
+.desktop-tab {
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  position: relative;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(colors.$primary-black, 0.38);
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: colors.$text-black;
+  }
+
+  &.active {
+    color: colors.$accent-blue;
+    font-weight: 700;
+
+    .tab-underline {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  .tab-underline {
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: colors.$accent-blue;
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.inventory-badge {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  opacity: 0.45;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  .badge-bullet {
+    color: colors.$accent-blue;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    display: none;
+  }
+}
+
+.desktop-acquire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  background: transparent;
+  color: colors.$accent-blue;
+  border: 1px solid colors.$accent-blue;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: colors.$accent-blue;
+    color: colors.$white;
+  }
+}
+
+.desktop-icon-btn {
+  background: none;
+  border: 1px solid rgba(colors.$primary-black, 0.08);
+  color: rgba(colors.$primary-black, 0.5);
+  cursor: pointer;
+  padding: 0.45rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s;
+
+  &:hover {
+    color: colors.$primary-black;
+    border-color: rgba(colors.$primary-black, 0.25);
+  }
+
+  &.cloud-active {
+    color: colors.$accent-blue;
+    border-color: rgba(colors.$accent-blue, 0.25);
+  }
+}

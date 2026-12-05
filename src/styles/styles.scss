@@ -1,0 +1,358 @@
+@use "sass:color";
+@use "colors";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: colors.$white;
+  color: colors.$text-black;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: colors.$accent-blue;
+  color: colors.$white;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.archival-overline {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  opacity: 0.45;
+  font-weight: 500;
+
+  &.text-accent {
+    color: colors.$accent-blue !important;
+    opacity: 1;
+  }
+}
+
+.text-accent {
+  color: colors.$accent-blue !important;
+}
+
+.text-muted {
+  color: colors.$text-medium-gray;
+}
+
+.archival-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.35rem;
+  background: colors.$accent-blue;
+  color: colors.$white;
+  border: 1px solid colors.$accent-blue;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    background: color.adjust(colors.$accent-blue, $lightness: -8%);
+    border-color: color.adjust(colors.$accent-blue, $lightness: -8%);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.archival-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.15rem;
+  background: transparent;
+  color: colors.$text-black;
+  border: 1px solid rgba(colors.$primary-black, 0.14);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: colors.$primary-black;
+    background: colors.$gray;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.archival-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  background: transparent;
+  color: colors.$error-red;
+  border: 1px solid rgba(colors.$error-red, 0.35);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: colors.$error-red;
+    color: colors.$white;
+    border-color: colors.$error-red;
+  }
+}
+
+.archival-input,
+.archival-select,
+.archival-textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(colors.$primary-black, 0.14);
+  background: colors.$white;
+  color: colors.$text-black;
+  font-family: inherit;
+  font-size: 13.5px;
+  transition: border-color 0.15s ease;
+  border-radius: 0;
+
+  @media (max-width: 768px) {
+    font-size: 16px; // Prevent iOS Safari auto-zoom on input focus
+  }
+
+  &:focus {
+    outline: none;
+    border-color: colors.$accent-blue;
+  }
+
+  &::placeholder {
+    color: colors.$text-light-gray;
+  }
+}
+
+.archival-textarea {
+  resize: vertical;
+  min-height: 82px;
+  line-height: 1.5;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: colors.$text-medium-gray;
+  }
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Native <dialog> modal styling (top-layer, light-dismiss + backdrop scroll containment)
+dialog.archival-native-dialog {
+  border: 1px solid rgba(colors.$primary-black, 0.14);
+  background: colors.$white;
+  padding: 0;
+  width: min(92vw, 560px);
+  max-height: 88vh;
+  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.16);
+  color: colors.$text-black;
+  margin: auto;
+
+  &:modal {
+    overscroll-behavior: contain;
+  }
+
+  &::backdrop {
+    background: rgba(colors.$primary-black, 0.35);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .native-dialog-body {
+    position: relative;
+    padding: 2rem;
+
+    @media (max-width: 640px) {
+      padding: 1.35rem;
+    }
+  }
+
+  .close-modal-btn {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: none;
+    border: none;
+    color: colors.$text-light-gray;
+    cursor: pointer;
+    padding: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: colors.$text-black;
+    }
+  }
+
+  .modal-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0.35rem 0 0.35rem;
+    color: colors.$text-black;
+  }
+
+  .modal-subtitle {
+    font-size: 13px;
+    color: colors.$text-medium-gray;
+    margin: 0 0 1.4rem;
+    line-height: 1.45;
+  }
+}
+
+.code-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.55rem;
+  background: colors.$gray;
+  border: 1px solid rgba(colors.$primary-black, 0.1);
+  color: colors.$text-black;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: colors.$accent-blue;
+    color: colors.$accent-blue;
+  }
+
+  &.copied {
+    border-color: colors.$success-green;
+    color: colors.$success-green;
+  }
+}
+
+// Suite Switcher modal rows
+.suite-switch-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(colors.$primary-black, 0.1);
+  background: colors.$white;
+  text-align: left;
+  text-decoration: none;
+  color: colors.$text-black;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: colors.$accent-blue;
+    background: colors.$gray;
+  }
+
+  &.active {
+    border-color: colors.$accent-blue;
+    background: rgba(colors.$accent-blue, 0.03);
+  }
+
+  .switch-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 14.5px;
+    font-weight: 700;
+    margin-top: 0.15rem;
+  }
+
+  .switch-sub {
+    font-size: 12px;
+    color: colors.$text-medium-gray;
+    margin-top: 0.1rem;
+  }
+
+  .switch-meta {
+    font-size: 9.5px;
+    color: colors.$text-light-gray;
+    letter-spacing: 0.08em;
+  }
+
+  .switch-active-tag {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 0.18rem 0.45rem;
+    background: colors.$accent-blue;
+    color: colors.$white;
+  }
+
+  .switch-arrow {
+    color: colors.$text-light-gray;
+  }
+}

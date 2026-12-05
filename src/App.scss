@@ -1,0 +1,28 @@
+.archival-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+
+  &.is-embedded {
+    .archival-main {
+      margin-left: 0;
+    }
+  }
+}
+
+.archival-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 5.5rem;
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 900px) {
+    margin-left: 0;
+  }
+}
+
+.archival-content {
+  flex: 1;
+}
