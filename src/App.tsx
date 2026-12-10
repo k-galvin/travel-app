@@ -51,11 +51,68 @@ const migrateTripRecord = (t: Trip): { trip: Trip; changed: boolean } => {
     Boolean(apisTodo) &&
     !t.todos.some((td) => td.id === 'td-aus-15' || /apis|secure flight/i.test(td.text));
 
+  const isAus = t.id === AUSTRALIA_TRIP.id;
+  const hasSydMelFlight =
+    isAus &&
+    t.flights.some(
+      (f) =>
+        f.fromAirport?.toUpperCase() === 'SYD' && f.toAirport?.toUpperCase() === 'MEL'
+    );
+
+  let costsChanged = false;
+  const nextFlights = isAus
+    ? t.flights.map((f) => {
+        if (!f.cost && (f.id === 'flt-aus-out' || /QF\s*12/i.test(f.flightNumber || ''))) {
+          costsChanged = true;
+          return { ...f, cost: 486 };
+        }
+        if (!f.cost && (f.id === 'flt-aus-ret' || /QF\s*93/i.test(f.flightNumber || ''))) {
+          costsChanged = true;
+          return { ...f, cost: 494 };
+        }
+        if (
+          !f.cost &&
+          f.fromAirport?.toUpperCase() === 'SYD' &&
+          f.toAirport?.toUpperCase() === 'MEL'
+        ) {
+          costsChanged = true;
+          return { ...f, cost: 118 };
+        }
+        return f;
+      })
+    : t.flights;
+
+  const nextAccommodations = isAus
+    ? t.accommodations.map((a) => {
+        if (
+          (a.id === 'acc-aus-mel' || /prahran/i.test(a.name || '')) &&
+          (a.cost === 734 || a.cost === 734.05 || !a.cost)
+        ) {
+          costsChanged = true;
+          return { ...a, cost: 367 };
+        }
+        if (/macleay/i.test(a.name || '') && a.cost && a.cost > 400) {
+          costsChanged = true;
+          return { ...a, cost: 293 };
+        }
+        return a;
+      })
+    : t.accommodations;
+
+  const nextTransport =
+    isAus && hasSydMelFlight
+      ? t.transport.filter((tr) => {
+          const isPlaceholder = tr.id === 'trn-aus-syd-mel' && tr.cost === 106;
+          if (isPlaceholder) costsChanged = true;
+          return !isPlaceholder;
+        })
+      : t.transport;
+
   const hasEmoji =
     JSON.stringify(t).includes('✅') ||
-    (t.id === AUSTRALIA_TRIP.id && t.pinnedSpotIds.length === 0);
+    (isAus && t.pinnedSpotIds.length === 0);
 
-  if (!hasEmoji && !needsApisTodo) return { trip: t, changed: false };
+  if (!hasEmoji && !needsApisTodo && !costsChanged) return { trip: t, changed: false };
 
   const nextTodos =
     needsApisTodo && apisTodo
@@ -68,12 +125,15 @@ const migrateTripRecord = (t: Trip): { trip: Trip; changed: boolean } => {
         })()
       : t.todos;
 
-  if (t.id === AUSTRALIA_TRIP.id) {
+  if (isAus) {
     if (!hasEmoji) {
       return {
         changed: true,
         trip: {
           ...t,
+          flights: nextFlights,
+          accommodations: nextAccommodations,
+          transport: nextTransport,
           todos: nextTodos,
           updatedAt: Date.now(),
         },
@@ -83,6 +143,9 @@ const migrateTripRecord = (t: Trip): { trip: Trip; changed: boolean } => {
       changed: true,
       trip: {
         ...AUSTRALIA_TRIP,
+        flights: nextFlights,
+        accommodations: nextAccommodations,
+        transport: nextTransport,
         packedGarments: t.packedGarments,
         linkedCapsuleIds: t.linkedCapsuleIds,
         packedEssentials: t.packedEssentials,
