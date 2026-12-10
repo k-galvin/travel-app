@@ -45,13 +45,40 @@ const stripEmojiNote = (note?: string): string | undefined => {
 };
 
 const migrateTripRecord = (t: Trip): { trip: Trip; changed: boolean } => {
+  const apisTodo = AUSTRALIA_TRIP.todos.find((td) => td.id === 'td-aus-15');
+  const needsApisTodo =
+    t.id === AUSTRALIA_TRIP.id &&
+    Boolean(apisTodo) &&
+    !t.todos.some((td) => td.id === 'td-aus-15' || /apis|secure flight/i.test(td.text));
+
   const hasEmoji =
     JSON.stringify(t).includes('✅') ||
     (t.id === AUSTRALIA_TRIP.id && t.pinnedSpotIds.length === 0);
 
-  if (!hasEmoji) return { trip: t, changed: false };
+  if (!hasEmoji && !needsApisTodo) return { trip: t, changed: false };
+
+  const nextTodos =
+    needsApisTodo && apisTodo
+      ? (() => {
+          const idx = t.todos.findIndex((td) => td.id === 'td-aus-7');
+          if (idx >= 0) {
+            return [...t.todos.slice(0, idx + 1), apisTodo, ...t.todos.slice(idx + 1)];
+          }
+          return [...t.todos, apisTodo];
+        })()
+      : t.todos;
 
   if (t.id === AUSTRALIA_TRIP.id) {
+    if (!hasEmoji) {
+      return {
+        changed: true,
+        trip: {
+          ...t,
+          todos: nextTodos,
+          updatedAt: Date.now(),
+        },
+      };
+    }
     return {
       changed: true,
       trip: {
@@ -59,7 +86,7 @@ const migrateTripRecord = (t: Trip): { trip: Trip; changed: boolean } => {
         packedGarments: t.packedGarments,
         linkedCapsuleIds: t.linkedCapsuleIds,
         packedEssentials: t.packedEssentials,
-        todos: t.todos,
+        todos: nextTodos,
         reflection: t.reflection,
         pinnedSpotIds:
           t.pinnedSpotIds.length > 0 ? t.pinnedSpotIds : AUSTRALIA_TRIP.pinnedSpotIds,

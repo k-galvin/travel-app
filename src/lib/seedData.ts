@@ -283,6 +283,7 @@ export const AUSTRALIA_TRIP: Trip = {
     { id: 'td-aus-5', text: 'Book must-book dinners/spots 3–4 weeks out (Busby’s Bar, Bar Liberty, Carlton Wine Room, Elio’s Place, Comma Spaces)', timing: 'weeks_before', done: false },
     { id: 'td-aus-6', text: 'Apply for Australian ETA via official Australian ETA app ($20 AUD)', timing: 'weeks_before', done: false },
     { id: 'td-aus-7', text: 'Check Qantas 6-character confirmation code on qantas.com → Manage Booking for seats', timing: 'weeks_before', done: false },
+    { id: 'td-aus-15', text: 'Provide Secure Flight & Advance Passenger Information (APIS) on Qantas Manage Booking', timing: 'weeks_before', done: false },
     { id: 'td-aus-8', text: 'Check international emergency medical coverage on US health plan', timing: 'weeks_before', done: false },
     { id: 'td-aus-9', text: 'Order Type I (Australian) plug adapter', timing: 'weeks_before', done: false },
     { id: 'td-aus-10', text: 'Purchase Australia eSIM (Airalo / Saily)', timing: 'week_of', done: false },
