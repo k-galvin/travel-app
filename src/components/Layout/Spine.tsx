@@ -18,7 +18,7 @@ export const Spine: React.FC<SpineProps> = ({ currentViewLabel }) => {
       </div>
 
       <div className="spine-center">
-        <span className="spine-edition">VOL. 03 // ITINERARY & ARCHIVE</span>
+        <span className="spine-edition">VOL. 04 // ITINERARY & ARCHIVE</span>
       </div>
 
       <div className="spine-bottom">

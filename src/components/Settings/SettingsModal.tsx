@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { Session } from '@supabase/supabase-js';
 import {
-  SQL_TRAVEL_TABLE_SETUP,
   getSupabaseConfig,
   signInWithEmailPassword,
   signOutSupabase,
 } from '../../lib/supabase';
 import { Trip } from '../../types';
 import { NativeDialog } from '../Common/NativeDialog';
-import { Check, Copy, Download, LogOut, RefreshCw } from 'lucide-react';
+import { Download, LogOut, RefreshCw } from 'lucide-react';
 
 interface SettingsModalProps {
   open: boolean;
@@ -34,7 +33,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [copiedSql, setCopiedSql] = useState(false);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,12 +50,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   const handleSignOut = async () => {
     await signOutSupabase();
-  };
-
-  const handleCopySql = async () => {
-    await navigator.clipboard.writeText(SQL_TRAVEL_TABLE_SETUP);
-    setCopiedSql(true);
-    setTimeout(() => setCopiedSql(false), 1800);
   };
 
   const handleExportJson = () => {
@@ -150,34 +142,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </form>
         )}
-
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-            <span className="archival-overline">ONE-TIME SQL SETUP (travel_trips TABLE)</span>
-            <button
-              type="button"
-              className={`code-chip ${copiedSql ? 'copied' : ''}`}
-              onClick={handleCopySql}
-            >
-              {copiedSql ? <Check size={11} /> : <Copy size={11} />}
-              {copiedSql ? 'COPIED' : 'COPY SQL'}
-            </button>
-          </div>
-          <pre
-            className="font-mono"
-            style={{
-              fontSize: '10.5px',
-              background: '#fafafa',
-              border: '1px solid rgba(0,0,0,0.08)',
-              padding: '0.85rem',
-              overflowX: 'auto',
-              maxHeight: '140px',
-              margin: 0,
-            }}
-          >
-            {SQL_TRAVEL_TABLE_SETUP}
-          </pre>
-        </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.75rem', borderTop: '1px solid rgba(0,0,0,0.06)' }}>
           <button type="button" className="archival-btn-secondary" onClick={handleExportJson}>

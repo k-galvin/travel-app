@@ -32,12 +32,6 @@ export const getSupabaseClient = (): SupabaseClient | null => {
   return supabaseInstance;
 };
 
-export const setSupabaseConfig = (url: string, anonKey: string) => {
-  localStorage.setItem('archival_supabase_url', url);
-  localStorage.setItem('archival_supabase_anon_key', anonKey);
-  supabaseInstance = url && anonKey ? createClient(url, anonKey) : null;
-};
-
 // --- AUTH ---
 
 export const getAuthSession = async (): Promise<Session | null> => {
@@ -87,31 +81,6 @@ const getAuthenticatedClient = async (): Promise<SupabaseClient | null> => {
 };
 
 // --- SQL SETUP FOR ARCHIVAL SUPABASE PROJECT ---
-
-export const SQL_TRAVEL_TABLE_SETUP = `-- Run once in your Archival Supabase SQL Editor.
--- Replace <YOUR-USER-UUID> with your Supabase Auth user UUID (Authentication -> Users).
-
-create table if not exists public.travel_trips (
-  id text primary key,
-  catalog_number text,
-  title text not null,
-  subtitle text,
-  destinations text[] default '{}',
-  start_date text not null,
-  end_date text not null,
-  payload jsonb not null default '{}'::jsonb,
-  created_at bigint,
-  updated_at bigint
-);
-
-alter table public.travel_trips enable row level security;
-
-drop policy if exists "Allow Owner All on travel_trips" on public.travel_trips;
-create policy "Allow Owner All on travel_trips"
-on public.travel_trips for all
-to authenticated
-using (auth.uid() = '<YOUR-USER-UUID>')
-with check (auth.uid() = '<YOUR-USER-UUID>');`;
 
 // --- TRAVEL TRIPS SYNC ---
 
